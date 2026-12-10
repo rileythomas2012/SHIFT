@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHIFT! Engine Tycoon</title>
+<style>
+:root{--bg:#0b1018;--panel:#141d2a;--panel2:#1b2838;--line:#2c3b50;--text:#eef5ff;--muted:#9aabc0;--lime:#b8f36b;--cyan:#62d9ef;--orange:#ffb45c;--red:#ff6677}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263d55 0,#0b1018 55%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1120px;margin:auto;padding:24px 18px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.logo{font-weight:1000;font-size:clamp(24px,4vw,36px);letter-spacing:-1.5px}.logo span{color:var(--lime)}.tag{color:var(--muted);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.money{background:#1b2b25;border:1px solid #456b3d;color:var(--lime);padding:11px 16px;border-radius:12px;font-weight:900;font-size:20px;box-shadow:0 6px 25px #0005}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(290px,.8fr);gap:16px}.panel{background:linear-gradient(145deg,#172231,#111923);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 35px #0004}
+.engine-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:800}.engine-name{font-size:27px;font-weight:950;margin:4px 0}.engine-desc{color:var(--muted);font-size:13px}.stage{color:var(--cyan);font-weight:800;font-size:12px;text-align:right}
+.rpmrow{display:flex;justify-content:space-between;align-items:end;margin:18px 0 0}.rpm{font-size:40px;line-height:1;font-weight:1000;letter-spacing:-2px;font-variant-numeric:tabular-nums}.rpm small{font-size:13px;color:var(--muted);letter-spacing:1px}
+.dial-wrap{display:flex;justify-content:center;align-items:center;margin:-2px auto -5px;max-width:440px;width:100%}.dial{width:100%;height:auto;max-height:250px;overflow:visible}.dial-label{font-size:12px;fill:#9aabc0;font-weight:800}.dial-tick{stroke:#8293a8;stroke-width:2;stroke-linecap:round}.dial-tick.major{stroke:#e6eef8;stroke-width:3}.dial-red{stroke:#ff6677;stroke-width:5;stroke-linecap:round}.dial-needle{stroke:#ffb45c;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 4px #ffb45c88);transition:transform .08s linear}.dial-hub{fill:#eef5ff;stroke:#71859d;stroke-width:4}.dial-readout{font-size:12px;fill:#9aabc0;letter-spacing:2px;font-weight:800}
+.marks{display:flex;justify-content:space-between;color:#8092a8;font-size:10px;margin-top:-3px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:17px 0}.stat{background:#0e1722;border:1px solid #26364a;border-radius:11px;padding:11px}.stat b{display:block;font-size:18px}.stat span{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.pedals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.pedal{background:#263449;border:1px solid #465d78;color:#eef5ff;border-radius:11px;padding:12px 8px;font-size:12px;font-weight:950;touch-action:none;user-select:none}.pedal.active{background:#385a3b;border-color:var(--lime);color:var(--lime);box-shadow:0 0 18px #b8f36b22}.pedal.braking.active{background:#63323b;border-color:var(--red);color:#ffdce0}.btn{border:0;border-radius:12px;padding:15px 12px;font-size:15px;font-weight:950;cursor:pointer;transition:transform .12s,filter .12s}.btn:active{transform:scale(.97)}.up{background:var(--lime);color:#15200d}.down{background:var(--cyan);color:#071b22}.btn:disabled{opacity:.35;cursor:not-allowed}.hint{color:var(--muted);font-size:12px;text-align:center;margin:12px 0 0}.notice{min-height:25px;color:var(--lime);font-weight:800;text-align:center;margin-top:10px;font-size:13px}
+.side-title{font-size:17px;font-weight:950;margin:0 0 4px}.sub{color:var(--muted);font-size:12px;margin:0 0 14px}.upgrade{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid #29374a}.uicon{width:39px;height:39px;border-radius:10px;background:#253449;display:grid;place-items:center;font-size:20px;flex-shrink:0}.uinfo{flex:1;min-width:0}.uinfo b{display:block;font-size:13px}.uinfo small{color:var(--muted);font-size:11px}.buy{background:#263a30;color:var(--lime);border:1px solid #466a4b;border-radius:9px;padding:9px 10px;font-weight:900;cursor:pointer;min-width:80px}.buy:disabled{opacity:.35;cursor:not-allowed}.progress{height:5px;background:#0a111a;border-radius:9px;margin-top:6px;overflow:hidden}.progress i{display:block;height:100%;background:var(--cyan)}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.action{background:#111b27;border:1px solid var(--line);border-radius:15px;padding:16px}.action h3{margin:0 0 5px;font-size:15px}.action p{color:var(--muted);font-size:12px;margin:0 0 12px}.wide{width:100%;background:#27394d;color:white;border:1px solid #49617b}.wide:disabled{opacity:.35}.soundrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.soundbtn{background:#243448;border:1px solid #405872;color:var(--cyan);border-radius:9px;padding:8px 11px;font-weight:800;cursor:pointer}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#d9ffae;color:#17220d;padding:11px 17px;border-radius:10px;font-weight:900;box-shadow:0 8px 30px #0008;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.bottom{grid-template-columns:1fr}.panel{padding:16px}.rpm{font-size:40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top"><div><div class="logo">SHIFT<span>!</span> ENGINE TYCOON</div><div class="tag">Build it. Tune it. Send it.</div></div><div class="money">¢ <span id="coins">0</span></div></header>
+ <main class="grid">
+  <section class="panel">
+   <div class="engine-head"><div><div class="eyebrow">CURRENT POWERPLANT</div><div class="engine-name" id="engineName">Inline-2</div><div class="engine-desc" id="engineDesc">A tiny two-cylinder starting point.</div></div><div class="stage" id="engineStage">STAGE 1 / 7<br>STOCK BUILD</div></div>
+   <div class="rpmrow"><div><div class="eyebrow">ENGINE SPEED</div><div class="rpm"><span id="rpm">900</span> <small>RPM</small></div></div><div class="stage">GEAR <span id="gear">1</span> / 5</div></div>
+   <div class="dial-wrap"><svg class="dial" id="rpmDial" viewBox="0 0 320 190" role="img" aria-label="Engine RPM dial"><path d="M 47.4 97.5 A 125 125 0 0 1 272.6 97.5" fill="none" stroke="#34465b" stroke-width="12" stroke-linecap="round"/><path id="redArc" class="dial-red" d="" fill="none"/><g id="dialTicks"></g><g id="dialLabels"></g><text x="160" y="126" text-anchor="middle" class="dial-readout">RPM x 1000</text><line id="needle" class="dial-needle" x1="160" y1="160" x2="160" y2="48"/><circle cx="160" cy="160" r="9" class="dial-hub"/></svg></div>
+   <div class="marks"><span>0 RPM</span><span>REDLINE</span></div>
+   <div class="stats">
+    <div class="stat"><b id="power">18</b><span>Power · hp</span></div>
+    <div class="stat"><b id="mult">1.0×</b><span>Coin multiplier</span></div>
+    <div class="stat"><b id="earned">0</b><span>Coins earned</span></div>
+   </div>
+   <div class="controls"><button class="btn down" id="downBtn">▼ SHIFT DOWN</button><button class="btn up" id="upBtn">▲ SHIFT UP</button></div>
+   <div class="pedals"><button class="pedal" id="throttleBtn">W · HOLD TO ACCELERATE</button><button class="pedal braking" id="brakeBtn">S · HOLD TO BRAKE</button></div>
+   <div class="hint">Hold W to accelerate · Hold S to brake · ↑ / ↓ or the buttons to change gear. Find the best shift point yourself!</div>
+   <div class="notice" id="notice">Shift up when the needle enters the green zone.</div>
+  </section>
+  <aside class="panel">
+   <h2 class="side-title">WORKSHOP UPGRADES</h2><p class="sub">Upgrade every component to unlock the next engine.</p>
+   <div id="upgrades"></div>
+  </aside>
+ </main>
+ <section class="bottom">
+  <div class="action"><h3>🚀 Next engine</h3><p id="nextText">Max out every upgrade to unlock the next powerplant.</p><button class="btn wide" id="engineBtn" disabled>LOCKED — MAX UPGRADES FIRST</button></div>
+  <div class="action"><div class="soundrow"><div><h3>🔊 Engine audio</h3><p id="soundText">Hear your current engine note.</p></div><button class="soundbtn" id="soundBtn">START SOUND</button></div><p style="margin-top:12px">The sound changes with cylinder count, RPM, turbo and exhaust upgrades. Audio starts after you press the button.</p></div>
+ </section>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{
+const engines=[
+ {name:"Inline-2",desc:"A tiny two-cylinder starting point.",cyl:2,base:18,red:6500,cost:0},
+ {name:"Inline-3",desc:"A little more rhythm and a lot more revs.",cyl:3,base:42,red:7000,cost:1800},
+ {name:"Inline-4",desc:"The classic four-cylinder workhorse.",cyl:4,base:85,red:7500,cost:6500},
+ {name:"V6",desc:"Six cylinders. A smoother, deeper note.",cyl:6,base:190,red:7200,cost:18000},
+ {name:"V8",desc:"Eight cylinders and proper muscle.",cyl:8,base:380,red:6800,cost:52000},
+ {name:"V10",desc:"A high-revving ten-cylinder monster.",cyl:10,base:610,red:8500,cost:145000},
+ {name:"V12",desc:"Twelve cylinders. The ultimate build.",cyl:12,base:950,red:7800,cost:400000}
+];
+const parts=[
+ {id:"turbo",name:"Turbocharger",icon:"🌀",desc:"More boost, more power",base:120,scale:1.75},
+ {id:"super",name:"Supercharger",icon:"💨",desc:"Instant response & torque",base:180,scale:1.8},
+ {id:"manifold",name:"Performance manifold",icon:"🔩",desc:"Improves airflow",base:100,scale:1.7},
+ {id:"exhaust",name:"Exhaust system",icon:"🎺",desc:"Better flow & a sharper note",base:140,scale:1.72},
+ {id:"ecu",name:"ECU tune",icon:"💻",desc:"Sharper throttle mapping",base:220,scale:1.85}
+];
+let engine=0,coins=350,earned=0,gear=1,rpm=900,throttle=false,braking=false,levels={turbo:0,super:0,manifold:0,exhaust:0,ecu:0},running=true,last=performance.now(),audio=null,soundOn=false,toastTimer;
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.floor(n).toLocaleString("en-US");
+const cfg=()=>engines[engine];
+const totalLevels=()=>Object.values(levels).reduce((a,b)=>a+b,0);
+const allMax=()=>parts.every(p=>levels[p.id]>=5);
+const power=()=>Math.round(cfg().base*(1+levels.turbo*.24+levels.super*.2+levels.manifold*.13+levels.exhaust*.08+levels.ecu*.11));
+const multiplier=()=>1+totalLevels()*.12+engine*.25;
+function cost(p){return Math.floor(p.base*Math.pow(p.scale,levels[p.id])*(1+engine*.6))}
+function say(t){$("notice").textContent=t}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),1700)}
+function render(){
+ $("coins").textContent=fmt(coins);$("engineName").textContent=cfg().name;$("engineDesc").textContent=cfg().desc;
+ $("engineStage").innerHTML=`STAGE ${engine+1} / ${engines.length}<br>${allMax()?"BUILD MAXED":"TUNING IN PROGRESS"}`;
+ $("rpm").textContent=fmt(rpm);$("gear").textContent=gear;$("power").textContent=fmt(power());$("mult").textContent=multiplier().toFixed(1)+"×";$("earned").textContent=fmt(earned);
+ updateDial();
+ $("throttleBtn").classList.toggle("active",throttle);$("brakeBtn").classList.toggle("active",braking);
+ $("upBtn").disabled=gear>=5;$("downBtn").disabled=gear<=1;
+ $("upgrades").innerHTML=parts.map(p=>{let lv=levels[p.id],c=cost(p);return `<div class="upgrade"><div class="uicon">${p.icon}</div><div class="uinfo"><b>${p.name} <span style="color:var(--cyan)">Lv ${lv}/5</span></b><small>${p.desc}</small><div class="progress"><i style="width:${lv*20}%"></i></div></div><button class="buy" data-part="${p.id}" ${lv>=5||coins<c?"disabled":""}>${lv>=5?"MAX": "¢ "+fmt(c)}</button></div>`}).join("");
+ const next=engines[engine+1];$("nextText").textContent=next?`Unlock ${next.name} · ${fmt(next.cost)} coins. All five upgrades must be level 5.`:"You have reached the final engine. You're the ultimate engine builder.";
+ $("engineBtn").disabled=!next||!allMax()||coins<next.cost;$("engineBtn").textContent=!next?"ALL ENGINES UNLOCKED":!allMax()?"LOCKED — MAX UPGRADES FIRST":`INSTALL ${next.name.toUpperCase()} · ¢ ${fmt(next.cost)}`;
+ $("soundText").textContent=`${cfg().cyl} cylinders · ${levels.turbo+levels.super} boost upgrades · ${levels.exhaust} exhaust levels`;
+}
+function shift(dir){
+ if(dir>0&&gear>=5||dir<0&&gear<=1)return;
+ const old=gear;gear+=dir;
+ const low=cfg().red*.43,high=cfg().red*.72;
+ const good=rpm>=low&&rpm<=high;
+ if(good){let reward=Math.round((90+power()*.8+gear*20)*multiplier());coins+=reward;earned+=reward;say(`PERFECT SHIFT! +¢${fmt(reward)}`);toast(`PERFECT SHIFT  +¢${fmt(reward)}`);rpm=dir>0?Math.max(900,rpm*.68):Math.min(cfg().red*.7,rpm*1.28)}
+ else {say(rpm>high?"Too late! You shifted in the red.":"Too early! Wait for the green zone.");rpm=dir>0?Math.max(750,rpm*.62):Math.min(cfg().red*.8,rpm*1.2)}
+ render();updateAudio();
+}
+$("upBtn").onclick=()=>shift(1);$("downBtn").onclick=()=>shift(-1);
+document.addEventListener("keydown",e=>{const key=e.key.toLowerCase();if(["w","s","e","q"].includes(key))e.preventDefault();if(key==="w")throttle=true;if(key==="s")braking=true;if(!e.repeat&&key==="e")shift(1);if(!e.repeat&&key==="q")shift(-1);});
+document.addEventListener("keyup",e=>{if(e.key==="w"||e.key==="W")throttle=false;if(e.key==="s"||e.key==="S")braking=false;});
+window.addEventListener("blur",()=>{throttle=false;braking=false;});
+function bindHold(id,setter){const el=$(id);el.addEventListener("pointerdown",e=>{e.preventDefault();setter(true);el.setPointerCapture(e.pointerId)});const stop=()=>setter(false);["pointerup","pointercancel","lostpointercapture"].forEach(ev=>el.addEventListener(ev,stop));}
+bindHold("throttleBtn",v=>{throttle=v;$("throttleBtn").classList.toggle("active",v)});bindHold("brakeBtn",v=>{braking=v;$("brakeBtn").classList.toggle("active",v)});
+$("upgrades").addEventListener("click",e=>{const b=e.target.closest("[data-part]");if(!b)return;const p=parts.find(x=>x.id===b.dataset.part),c=cost(p);if(coins<c||levels[p.id]>=5)return;coins-=c;levels[p.id]++;say(`${p.name} upgraded to level ${levels[p.id]}!`);render();updateAudio()});
+$("engineBtn").onclick=()=>{let n=engines[engine+1];if(!n||!allMax()||coins<n.cost)return;coins-=n.cost;engine++;levels={turbo:0,super:0,manifold:0,exhaust:0,ecu:0};gear=1;rpm=1000;say(`NEW ENGINE INSTALLED: ${cfg().name}!`);toast(`${cfg().name} UNLOCKED!`);render();updateAudio()};
+function updateDial(){
+ const max=9000, fraction=Math.max(0,Math.min(1,rpm/max));
+ const angle=210+fraction*120, rad=angle*Math.PI/180, x=160+112*Math.cos(rad), y=160+112*Math.sin(rad);
+ $("needle").setAttribute("x2",x.toFixed(1));$("needle").setAttribute("y2",y.toFixed(1));
+ const tickGroup=$("dialTicks"),labelGroup=$("dialLabels");
+ if(tickGroup.childElementCount===0){for(let i=0;i<=9;i++){const a=(210+i*(120/9))*Math.PI/180,major=i%2===0||i===9,r1=major?111:116,r2=125;const x1=160+r1*Math.cos(a),y1=160+r1*Math.sin(a),x2=160+r2*Math.cos(a),y2=160+r2*Math.sin(a);const line=document.createElementNS("http://www.w3.org/2000/svg","line");line.setAttribute("x1",x1);line.setAttribute("y1",y1);line.setAttribute("x2",x2);line.setAttribute("y2",y2);line.setAttribute("class",major?"dial-tick major":"dial-tick");tickGroup.appendChild(line);if(major){const tx=160+91*Math.cos(a),ty=160+91*Math.sin(a);const text=document.createElementNS("http://www.w3.org/2000/svg","text");text.setAttribute("x",tx);text.setAttribute("y",ty+4);text.setAttribute("text-anchor","middle");text.setAttribute("class","dial-label");text.textContent=String(i);labelGroup.appendChild(text)}}}
+ const redStart=Math.min(1,cfg().red/max);const a1=(210+redStart*120)*Math.PI/180,a2=330*Math.PI/180;const sx=160+125*Math.cos(a1),sy=160+125*Math.sin(a1),ex=160+125*Math.cos(a2),ey=160+125*Math.sin(a2);$("redArc").setAttribute("d",`M ${sx} ${sy} A 125 125 0 0 1 ${ex} ${ey}`);
+}
+function initAudio(){
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC){say("Audio isn't supported in this browser.");return}
+ audio=new AC();let master=audio.createGain();master.gain.value=.0001;master.connect(audio.destination);
+ const filter=audio.createBiquadFilter();filter.type="lowpass";filter.frequency.value=500;filter.connect(master);
+ const oscs=[];for(let i=0;i<4;i++){let o=audio.createOscillator(),g=audio.createGain();o.type=i%2?"triangle":"sawtooth";g.gain.value=[.22,.11,.07,.04][i];o.connect(g);g.connect(filter);o.start();oscs.push(o)}
+ const lfo=audio.createOscillator(),lg=audio.createGain();lfo.frequency.value=18;lfo.connect(lg);lg.gain.value=8;lg.connect(filter.frequency);lfo.start();
+ audio={ctx:audio,master,filter,oscs};soundOn=true;$("soundBtn").textContent="MUTE SOUND";master.gain.setTargetAtTime(.12,audio.ctx.currentTime,.15);updateAudio();
+}
+function updateAudio(){if(!soundOn||!audio)return;let t=audio.ctx.currentTime,base=(rpm/60)*(cfg().cyl/2);audio.oscs.forEach((o,i)=>{o.frequency.setTargetAtTime(Math.max(25,base*(i+1)*(1+levels.turbo*.018)),t,.08)});audio.filter.frequency.setTargetAtTime(380+rpm*.16+levels.exhaust*210+levels.turbo*100,t,.12);audio.master.gain.setTargetAtTime(.045+levels.super*.008+levels.exhaust*.006,t,.15)}
+$("soundBtn").onclick=()=>{if(!soundOn)initAudio();else{soundOn=false;audio.master.gain.setTargetAtTime(.0001,audio.ctx.currentTime,.08);$("soundBtn").textContent="START SOUND"}};
+function loop(now){let dt=Math.min(.05,(now-last)/1000);last=now;if(running){if(throttle&&!braking){const rise=(1500+gear*180+levels.ecu*90+levels.super*65+levels.turbo*35)*(0.8+rpm/cfg().red*.35);rpm+=rise*dt}else if(braking){rpm-=Math.min(4200,1800+gear*180)*dt}else{rpm-=650*dt}if(rpm>cfg().red){rpm=cfg().red;say("REDLINE! Shift up to keep the engine happy.")}if(rpm<850)rpm=850;$("rpm").textContent=fmt(rpm);updateDial();if(soundOn)updateAudio()}requestAnimationFrame(loop)}
+render();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
